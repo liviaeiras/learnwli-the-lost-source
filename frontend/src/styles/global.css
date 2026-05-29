@@ -1,0 +1,296 @@
+/* src/styles/global.css — Tema Medieval Pixel Art */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap');
+
+/* ── VARIÁVEIS DE DESIGN ──────────────────────────────────── */
+:root {
+  /* Paleta Medieval */
+  --color-gold:       #f0c040;
+  --color-gold-dark:  #c8960a;
+  --color-gold-glow:  rgba(240, 192, 64, 0.3);
+  --color-parchment:  #f5e6c8;
+  --color-parchment-dark: #d4c090;
+  --color-ink:        #1a0f00;
+  --color-blood:      #8b0000;
+  --color-mana:       #1a3a8f;
+  --color-mana-light: #4a7fff;
+  --color-forest:     #1e3a1e;
+  --color-stone:      #2a2a3a;
+  --color-stone-light:#3a3a4a;
+  --color-void:       #0a0a14;
+
+  /* Raridades */
+  --rarity-common:    #aaaaaa;
+  --rarity-uncommon:  #1eff00;
+  --rarity-rare:      #0070dd;
+  --rarity-epic:      #a335ee;
+  --rarity-legendary: #ff8000;
+
+  /* HP/Mana/XP */
+  --hp-color:   #cc2222;
+  --mana-color: #2244cc;
+  --xp-color:   #cc8800;
+
+  /* UI */
+  --border-gold:   2px solid var(--color-gold);
+  --border-stone:  2px solid #555;
+  --shadow-gold:   0 0 12px var(--color-gold-glow);
+  --shadow-dark:   0 4px 20px rgba(0,0,0,0.8);
+  --radius-sm:     4px;
+  --radius-md:     8px;
+
+  /* Tipografia */
+  --font-title:  'Cinzel', serif;
+  --font-body:   'Crimson Text', serif;
+  --font-mono:   'Courier New', monospace;
+}
+
+/* ── RESET E BASE ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 16px; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-void);
+  color: var(--color-parchment);
+  min-height: 100vh;
+  overflow-x: hidden;
+  image-rendering: pixelated;
+}
+
+/* Scrollbar customizada */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--color-stone); }
+::-webkit-scrollbar-thumb { background: var(--color-gold-dark); border-radius: 4px; }
+
+/* ── TIPOGRAFIA ───────────────────────────────────────────── */
+h1, h2, h3, h4 {
+  font-family: var(--font-title);
+  color: var(--color-gold);
+  text-shadow: 0 0 8px var(--color-gold-glow);
+}
+
+/* ── BOTÕES ───────────────────────────────────────────────── */
+.btn {
+  font-family: var(--font-title);
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  padding: 8px 18px;
+  border: var(--border-gold);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  background: linear-gradient(180deg, #3a2800 0%, #1a1200 100%);
+  color: var(--color-gold);
+  text-shadow: 0 0 6px var(--color-gold-glow);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(240,192,64,0.15) 0%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.btn:hover::before { opacity: 1; }
+.btn:hover { box-shadow: var(--shadow-gold); transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+.btn-primary {
+  background: linear-gradient(180deg, #5a3a00 0%, #2a1a00 100%);
+  border-color: var(--color-gold);
+}
+.btn-danger {
+  background: linear-gradient(180deg, #5a0000 0%, #2a0000 100%);
+  border-color: #cc2222;
+  color: #ff6666;
+}
+.btn-mana {
+  background: linear-gradient(180deg, #001a5a 0%, #000a2a 100%);
+  border-color: var(--color-mana-light);
+  color: var(--color-mana-light);
+}
+.btn-sm { padding: 5px 12px; font-size: 0.75rem; }
+.btn-lg { padding: 12px 28px; font-size: 1rem; }
+
+/* ── CARDS / PAINÉIS ─────────────────────────────────────── */
+.panel {
+  background: linear-gradient(180deg, #1e1810 0%, #120e08 100%);
+  border: var(--border-gold);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-dark), inset 0 1px 0 rgba(240,192,64,0.1);
+}
+
+.panel-title {
+  font-family: var(--font-title);
+  color: var(--color-gold);
+  font-size: 0.9rem;
+  padding: 10px 16px;
+  border-bottom: 1px solid rgba(240,192,64,0.3);
+  text-align: center;
+  letter-spacing: 0.1em;
+}
+
+/* ── BARRAS DE RECURSO ───────────────────────────────────── */
+.resource-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0;
+}
+
+.bar-label {
+  font-family: var(--font-title);
+  font-size: 0.65rem;
+  width: 32px;
+  color: var(--color-parchment-dark);
+}
+
+.bar-track {
+  flex: 1;
+  height: 14px;
+  background: rgba(0,0,0,0.5);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.3s ease;
+  position: relative;
+}
+
+.bar-fill::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,0.2) 0%, transparent 60%);
+}
+
+.bar-fill.hp    { background: linear-gradient(90deg, #8b0000, #cc2222); }
+.bar-fill.mana  { background: linear-gradient(90deg, #00008b, #2244cc); }
+.bar-fill.xp    { background: linear-gradient(90deg, #664400, #cc8800); }
+
+.bar-text {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.85);
+  text-shadow: 1px 1px 2px black;
+}
+
+/* ── RARIDADE ────────────────────────────────────────────── */
+.rarity-common    { color: var(--rarity-common); }
+.rarity-uncommon  { color: var(--rarity-uncommon); }
+.rarity-rare      { color: var(--rarity-rare); }
+.rarity-epic      { color: var(--rarity-epic); }
+.rarity-legendary {
+  color: var(--rarity-legendary);
+  text-shadow: 0 0 8px var(--rarity-legendary);
+  animation: legendary-pulse 2s ease-in-out infinite;
+}
+
+@keyframes legendary-pulse {
+  0%, 100% { text-shadow: 0 0 8px var(--rarity-legendary); }
+  50% { text-shadow: 0 0 20px var(--rarity-legendary), 0 0 40px rgba(255,128,0,0.4); }
+}
+
+/* ── NOTIFICAÇÕES ────────────────────────────────────────── */
+.notification {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 9999;
+  padding: 12px 20px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-title);
+  font-size: 0.85rem;
+  animation: slideIn 0.3s ease, fadeOut 0.3s ease 3.2s forwards;
+  max-width: 360px;
+}
+
+.notification.success {
+  background: #0a2a0a;
+  border: 1px solid #1eff00;
+  color: #1eff00;
+  box-shadow: 0 0 16px rgba(30,255,0,0.3);
+}
+
+.notification.error {
+  background: #2a0a0a;
+  border: 1px solid #cc2222;
+  color: #ff6666;
+  box-shadow: 0 0 16px rgba(204,34,34,0.3);
+}
+
+.notification.info {
+  background: #0a1a2a;
+  border: 1px solid var(--color-gold);
+  color: var(--color-gold);
+}
+
+@keyframes slideIn {
+  from { transform: translateX(100%); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+/* ── PIXEL BORDER DECORATION ─────────────────────────────── */
+.pixel-border {
+  border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Crect width='8' height='8' fill='%23f0c040' /%3E%3Crect x='1' y='1' width='6' height='6' fill='%23120e08' /%3E%3C/svg%3E") 4 fill;
+}
+
+/* ── UTILS ───────────────────────────────────────────────── */
+.text-gold   { color: var(--color-gold); }
+.text-center { text-align: center; }
+.flex        { display: flex; }
+.flex-col    { flex-direction: column; }
+.gap-8       { gap: 8px; }
+.gap-16      { gap: 16px; }
+.mt-8        { margin-top: 8px; }
+.mt-16       { margin-top: 16px; }
+.p-16        { padding: 16px; }
+.w-full      { width: 100%; }
+
+/* ── LOADING ─────────────────────────────────────────────── */
+.loading-spinner {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 200px;
+  font-family: var(--font-title);
+  color: var(--color-gold);
+  font-size: 1.2rem;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* ── GRID LAYOUTS ────────────────────────────────────────── */
+.game-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr 240px;
+  grid-template-rows: 60px 1fr;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.sidebar-left  { grid-column: 1; grid-row: 2; overflow-y: auto; }
+.main-content  { grid-column: 2; grid-row: 2; overflow-y: auto; }
+.sidebar-right { grid-column: 3; grid-row: 2; overflow-y: auto; }
+.top-bar       { grid-column: 1 / -1; grid-row: 1; }

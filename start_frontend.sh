@@ -1,0 +1,5 @@
+#!/bin/bash
+echo "🚀 Iniciando frontend CodeQuest..."
+cd "$(dirname "$0")/frontend"
+npm install
+npm run dev
